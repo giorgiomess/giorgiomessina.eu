@@ -6,6 +6,7 @@ import Websites from '../components/Websites.astro';
 import Contact from '../components/Contact.astro';
 import TeaBadge from '../components/TeaBadge.astro';
 import PolimiBadge from '../components/PolimiBadge.astro';
+import SnowflakeHeroBadge from '../components/SnowflakeHeroBadge.astro';
 ---
 
 <Layout title="Giorgio Messina | Portfolio">
@@ -28,7 +29,11 @@ import PolimiBadge from '../components/PolimiBadge.astro';
                 <PolimiBadge logoSrc="/assets/commtech-logo.jpg" />
             </div>
 
-            <div class="mt-10 flex gap-4">
+            <div class="mt-4">
+                <SnowflakeHeroBadge />
+            </div>
+
+            <div class="mt-8 flex gap-4">
                 <a href="#about" class="px-6 py-3 rounded-lg bg-white text-slate-700 font-semibold border border-slate-200 hover:border-orange-300 hover:text-orange-600 transition-all">
                     About me
                 </a>

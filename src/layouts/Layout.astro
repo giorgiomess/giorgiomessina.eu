@@ -1,5 +1,6 @@
 ---
 import Header from '../components/Header.astro';
+import SnowflakeWidget from '../components/SnowflakeWidget.astro';
 
 interface Props {
 	title: string;
@@ -26,5 +27,7 @@ const { title } = Astro.props;
 		<main class="relative z-10 flex-grow pt-20">
 			<slot />
 		</main>
+
+		<SnowflakeWidget />
 	</body>
 </html>

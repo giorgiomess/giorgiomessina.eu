@@ -64,6 +64,32 @@ import { Snowflake, ShieldCheck, Radio, X, ExternalLink } from 'lucide-react';
       </iframe>
     </div>
 
+    <!-- Azadi: link to my own internet-freedom node status page, styled like its CRT terminal -->
+    <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+      Beyond Snowflake, I run a small infrastructure that helps friends behind heavy censorship reach the free web.
+    </p>
+    <a
+      href="https://azadi.giorgiomessina.eu"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="azadi-crt group mt-2 block rounded-xl px-3.5 py-3 font-mono text-[12px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-orange-400/50"
+      aria-label="Open the Azadi node status page (opens in a new tab)"
+    >
+      <span class="flex items-baseline justify-between text-[10px] tracking-[0.12em] azadi-dim">
+        <span class="inline-flex items-center gap-2">
+          <span class="azadi-pulse" aria-hidden="true"></span>AZADI // NODE 0
+        </span>
+        <span lang="fa" dir="rtl" class="text-[13px] tracking-normal opacity-70">آزادی</span>
+      </span>
+      <span class="mt-1.5 block min-h-[3.2em]" aria-hidden="true">
+        <span class="block"><span data-azadi-line="0">&gt; is the azadi node working?</span></span>
+        <span class="flex items-center justify-between gap-2">
+          <span><span data-azadi-line="1">&gt; run probe</span><span class="azadi-cursor"></span></span>
+          <span class="azadi-dim group-hover:text-[#ffb547] transition-colors">&#8599;</span>
+        </span>
+      </span>
+    </a>
+
     <!-- Footer with Tor Project link -->
     <div class="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
       <span class="text-slate-400 font-mono text-[11px]">WebRTC Relay Active</span>
@@ -112,7 +138,33 @@ import { Snowflake, ShieldCheck, Radio, X, ExternalLink } from 'lucide-react';
     const popover = document.getElementById('snowflake-popover');
     const backdrop = document.getElementById('snowflake-backdrop');
 
+    // Effetto macchina da scrivere sulla riga Azadi, rieseguito a ogni apertura
+    const azadiLines = Array.from(document.querySelectorAll<HTMLElement>('[data-azadi-line]'));
+    const azadiTexts = azadiLines.map((el) => el.textContent ?? '');
+    const azadiCursor = document.querySelector<HTMLElement>('.azadi-cursor');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let azadiRun = 0;
+
+    async function typeAzadi() {
+      if (reduceMotion || azadiLines.length === 0) return;
+      const run = ++azadiRun;
+      const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      azadiLines.forEach((el) => (el.textContent = ''));
+      await sleep(350);
+      for (let i = 0; i < azadiLines.length; i++) {
+        // Il cursore segue la riga che si sta scrivendo
+        azadiCursor && azadiLines[i].after(azadiCursor);
+        for (const ch of azadiTexts[i]) {
+          if (run !== azadiRun) return;
+          azadiLines[i].textContent += ch;
+          await sleep(38);
+        }
+        await sleep(280);
+      }
+    }
+
     function openSnowflake() {
+      typeAzadi();
       // Apri popover e backdrop
       popover?.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
       popover?.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
@@ -175,3 +227,72 @@ import { Snowflake, ShieldCheck, Radio, X, ExternalLink } from 'lucide-react';
   setupSnowflake();
   document.addEventListener('astro:page-load', setupSnowflake);
 </script>
+
+<style>
+  /* Azadi CRT strip: mirrors the look of azadi.giorgiomessina.eu */
+  .azadi-crt {
+    position: relative;
+    overflow: hidden;
+    background: #060504;
+    color: #ffb547;
+    text-shadow: 0 0 6px rgba(255, 170, 60, 0.45);
+    border: 1px solid #2a1f10;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .azadi-crt:hover {
+    border-color: #7a5a2a;
+    box-shadow: 0 0 18px rgba(255, 170, 60, 0.18);
+  }
+  /* scanlines + vignette */
+  .azadi-crt::before,
+  .azadi-crt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .azadi-crt::before {
+    background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+  }
+  .azadi-crt::after {
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+  }
+  .azadi-dim {
+    color: #7a5a2a;
+    text-shadow: none;
+  }
+  .azadi-pulse {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #ffb547;
+    box-shadow: 0 0 8px #ffb547;
+    animation: azadi-beat 1.6s infinite;
+  }
+  .azadi-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    animation: azadi-blink 1s infinite steps(1);
+  }
+  @keyframes azadi-beat {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    12% { transform: scale(1.5); }
+    24% { transform: scale(1); opacity: 0.8; }
+    36% { transform: scale(1.3); }
+    60% { opacity: 0.5; }
+  }
+  @keyframes azadi-blink {
+    50% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .azadi-pulse,
+    .azadi-cursor {
+      animation: none;
+    }
+  }
+</style>

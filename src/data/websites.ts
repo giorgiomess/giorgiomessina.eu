@@ -6,6 +6,12 @@ export const websites = [
     href: "https://github.com/rgiorgiotech/ZTE-F6005-Modding"
   },
   {
+    title: "Azadi",
+    subtitle: "Live status page of the infrastructure I run to help friends reach the free web, with a CRT terminal look",
+    description: "HTML, CSS, Vanilla JavaScript",
+    href: "https://azadi.giorgiomessina.eu"
+  },
+  {
     title: "Giorgio Messina website",
     subtitle: "This website",
     description: "Astro, TypeScript, Tailwind CSS",

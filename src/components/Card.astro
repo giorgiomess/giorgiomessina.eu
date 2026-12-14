@@ -12,6 +12,11 @@ interface Props {
 
 const { title, subtitle, description, summary, href, unavailable } = Astro.props;
 
+// In-page anchors (e.g. "#home") stay in the same tab; PDFs and external links open a new one.
+const isAnchor = href?.startsWith('#') ?? false;
+const linkTarget = isAnchor ? undefined : '_blank';
+const linkRel = isAnchor ? undefined : 'noopener noreferrer';
+
 const cardClass = "group relative flex flex-col p-6 bg-white rounded-2xl border border-slate-200 shadow-sm transition-all duration-300";
 const interactiveClass = "hover:shadow-lg hover:shadow-orange-500/10 hover:border-orange-300 hover:-translate-y-1";
 ---
@@ -43,8 +48,8 @@ const interactiveClass = "hover:shadow-lg hover:shadow-orange-500/10 hover:borde
 ) : (
   <a
     href={href}
-    target="_blank"
-    rel="noopener noreferrer"
+    target={linkTarget}
+    rel={linkRel}
     class={`${cardClass} ${interactiveClass}`}
   >
     <div class="absolute top-6 right-6 text-orange-400 opacity-0 transform translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">

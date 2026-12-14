@@ -9,7 +9,7 @@ export const websites = [
     title: "Giorgio Messina website",
     subtitle: "This website",
     description: "Astro, TypeScript, Tailwind CSS",
-    href: "#"
+    href: "#home"
   },
   {
     title: "Canta Rei website",

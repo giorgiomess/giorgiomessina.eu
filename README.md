@@ -1,43 +1,43 @@
-# Astro Starter Kit: Minimal
+# giorgiomessina.eu
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Personal portfolio of Giorgio Messina, live at [giorgiomessina.eu](https://giorgiomessina.eu).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com) and a single React island for the contact form. Deployed on Cloudflare.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
 /
 ├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── assets/          # project slides (PDF) and logos
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── sitemap.xml
+└── src/
+    ├── components/      # page sections, badges, cards, Snowflake widget, contact form
+    ├── data/            # education, academic projects and side projects
+    ├── layouts/
+    │   └── Layout.astro # <head>, SEO/social meta, header, Snowflake widget
+    └── pages/
+        └── index.astro  # the single page
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Most content changes only need an edit in `src/data/`:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `education.ts`: the education timeline in the About section
+- `universityProjects.ts`: the Academic Projects cards (set `unavailable: true` when the slides can't be published)
+- `websites.ts`: the Websites & Side Projects cards
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Features
 
-## 🧞 Commands
+- **Contact form**: `src/components/ContactForm.tsx` sends messages through [EmailJS](https://www.emailjs.com).
+- **Tor Snowflake**: `src/components/SnowflakeWidget.astro` embeds the official [Snowflake](https://snowflake.torproject.org/) widget, so a visitor's browser can act as a temporary proxy for censored users.
 
-All commands are run from the root of the project, from a terminal:
+## Commands
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command           | Action                                       |
+| :---------------- | :------------------------------------------- |
+| `npm install`     | Install dependencies                         |
+| `npm run dev`     | Start the dev server at `localhost:4321`     |
+| `npm run build`   | Build the production site to `./dist/`       |
+| `npm run preview` | Preview the build locally                    |

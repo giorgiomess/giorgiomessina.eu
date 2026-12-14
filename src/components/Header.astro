@@ -30,7 +30,14 @@ const navItems = [
       ))}
     </nav>
 
-    <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-orange-600 p-2 transition-colors">
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      class="md:hidden text-slate-700 hover:text-orange-600 p-2 transition-colors"
+      aria-label="Open menu"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+    >
       <Menu className="w-7 h-7 block" id="icon-menu" />
       <X className="w-7 h-7 hidden" id="icon-close" />
     </button>
@@ -59,18 +66,26 @@ const navItems = [
   // Selezioniamo tutti i link dentro il menu mobile
   const mobileLinks = document.querySelectorAll('.mobile-link');
 
+  // Aggiorna gli attributi ARIA in base allo stato del menu
+  const syncAria = (isOpen: boolean) => {
+    btn?.setAttribute('aria-expanded', String(isOpen));
+    btn?.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  };
+
   // Funzione per chiudere il menu
   const closeMenu = () => {
     menu?.classList.add('hidden');
     iconMenu?.classList.remove('hidden');
     iconClose?.classList.add('hidden');
+    syncAria(false);
   };
 
   // Toggle al click del bottone hamburger
   btn?.addEventListener('click', () => {
-    menu?.classList.toggle('hidden');
+    const isOpen = !menu?.classList.toggle('hidden');
     iconMenu?.classList.toggle('hidden');
     iconClose?.classList.toggle('hidden');
+    syncAria(isOpen);
   });
 
   // Chiudi il menu quando si clicca su un link

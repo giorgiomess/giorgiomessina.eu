@@ -16,6 +16,13 @@ export const universityProjects: UniversityProject[] = [
     unavailable: true
   },
   {
+    title: "O-RAN xApp for PHY/MAC Metrics Collection",
+    subtitle: "Course: Mobile Radio Networks",
+    summary: "Proof-of-concept xApp collecting per-UE RSRP, BER, MCS and cell load through a custom protobuf-based E2 service model, with a C gNB emulator",
+    description: "Python, C, Protocol Buffers",
+    href: "https://github.com/giorgiomess/ORAN-xApp-Project"
+  },
+  {
     title: "Audio-Visual Morphing Delay Engine",
     subtitle: "Course: Computer Music - Languages & Systems",
     description: "SuperCollider, JUCE, Processing",

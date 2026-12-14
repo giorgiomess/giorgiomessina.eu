@@ -1,19 +1,20 @@
 ---
 // src/components/SnowflakeHeroBadge.astro
-// Interactive supporter pill that highlights digital freedom and triggers the Tor Snowflake widget.
-import { Snowflake } from 'lucide-react';
+// Interactive supporter pill about internet freedom (Xray infrastructure + Tor Snowflake).
+// Clicking it opens the panel in SnowflakeWidget.astro.
+import { Globe } from 'lucide-react';
 ---
 
 <button
   type="button"
   data-open-snowflake
   class="group inline-flex items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-orange-300 transition-all duration-300 text-left focus:outline-none focus:ring-2 focus:ring-orange-400/40 cursor-pointer w-full sm:w-[330px] max-w-[330px]"
-  aria-label="Open Tor Snowflake details"
+  aria-label="Open internet freedom details"
 >
   <span
     class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full overflow-hidden bg-orange-100 text-orange-600 transition-transform duration-300 group-hover:scale-105"
   >
-    <Snowflake className="w-5 h-5 text-orange-600 group-hover:rotate-45 transition-transform duration-300" />
+    <Globe className="w-5 h-5 text-orange-600 group-hover:rotate-12 transition-transform duration-300" />
   </span>
 
   <span class="text-left leading-tight flex-1 min-w-0 pr-1">
@@ -21,7 +22,7 @@ import { Snowflake } from 'lucide-react';
       Open Internet Supporter
     </span>
     <span class="block text-xs text-slate-500">
-      Tor Snowflake WebRTC Relay
+      Xray VLESS-REALITY · Tor Snowflake
     </span>
   </span>
 
